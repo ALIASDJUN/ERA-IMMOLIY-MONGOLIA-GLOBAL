@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERA - Ажлын интерфейс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Толгой хэсэг -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><i class="fas fa-chart-line"></i> ERA</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Үлдэгдэл хэсэг -->
+        <section class="balance-section">
+            <div class="balance-label"><i class="fas fa-wallet"></i> Одоогийн үлдэгдэл</div>
+            <div class="balance-amount" id="balance">97 000 ₮</div>
+            <div class="balance-update" id="balance-update"></div>
+        </section>
+        
+        <!-- Орлого үүсгэх товч -->
+        <section class="income-button-section">
+            <button class="income-btn" id="income-btn">
+                <span class="btn-text"><i class="fas fa-plus-circle"></i> Орлого үүсгэх</span>
+                <span class="btn-amount">+100 000 ₮</span>
+            </button>
+            <div class="timer-info" id="timer-info"></div>
+        </section>
+        
+        <!-- Мөнгө авах хэсэг -->
+        <section class="withdrawal-section">
+            <h2 class="section-title"><i class="fas fa-money-bill-wave"></i> Мөнгө авах</h2>
+            
+            <div class="bank-list">
+                <div class="bank-item" data-bank="Хаан банк"><i class="fas fa-university"></i> Хаан банк</div>
+                <div class="bank-item" data-bank="Худалдаа хөгжлийн банк"><i class="fas fa-university"></i> Худалдаа хөгжлийн банк</div>
+                <div class="bank-item" data-bank="Төрийн банк"><i class="fas fa-university"></i> Төрийн банк</div>
+                <div class="bank-item" data-bank="Голомт банк"><i class="fas fa-university"></i> Голомт банк</div>
+                <div class="bank-item" data-bank="Хас банк"><i class="fas fa-university"></i> Хас банк</div>
+                <div class="bank-item" data-bank="Бусад"><i class="fas fa-ellipsis-h"></i> Бусад</div>
+            </div>
+            
+            <div class="withdrawal-info">
+                <p><i class="fas fa-info-circle"></i> Хамгийн бага дүн: 9 000 000 ₮</p>
+                <p><i class="fas fa-info-circle"></i> Хамгийн их дүн: 15 000 000 ₮</p>
+            </div>
+            
+            <div class="withdrawal-status" id="withdrawal-status"></div>
+        </section>
+        
+        <!-- Хугацааны навигаци -->
+        <section class="period-nav">
+            <button class="period-btn" id="prev-period"><i class="fas fa-chevron-left"></i></button>
+            <div class="period-label" id="period-label"><i class="far fa-calendar-alt"></i> Өнөөдөр</div>
+            <button class="period-btn" id="next-period"><i class="fas fa-chevron-right"></i></button>
+        </section>
+        
+        <!-- Түүх -->
+        <section class="history-section">
+            <h2 class="section-title"><i class="fas fa-history"></i> Орлогын түүх</h2>
+            <div class="history-list" id="history-list">
+                <!-- Түүхийн элементүүд энд динамикаар нэмэгдэнэ -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Мөнгө авах модал -->
+    <div class="modal" id="withdrawal-modal">
+        <div class="modal-content">
+            <div class="modal-header"><i class="fas fa-file-invoice-dollar"></i> Мөнгө авах маягт</div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-bank"></i> Сонгосон банк</label>
+                <input type="text" class="form-input" id="modal-bank" readonly>
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-credit-card"></i> Дансны дугаар</label>
+                <input type="text" class="form-input" id="account-number" placeholder="Дансны дугаараа оруулна уу">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Дансны эзэмшигч</label>
+                <input type="text" class="form-input" id="account-holder" placeholder="Эзэмшигчийн нэр">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-money-check-alt"></i> Авах дүн (₮)</label>
+                <input type="number" class="form-input" id="withdrawal-amount" placeholder="9 000 000 ба 15 000 000 хооронд" min="9000000" max="15000000">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="btn-cancel"><i class="fas fa-times"></i> Цуцлах</button>
+                <button class="btn-submit" id="btn-submit"><i class="fas fa-paper-plane"></i> Илгээх</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

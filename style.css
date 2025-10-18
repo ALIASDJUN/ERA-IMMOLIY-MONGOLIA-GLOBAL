@@ -1,0 +1,747 @@
+:root {
+    --primary-blue: #1a237e;
+    --accent-blue: #283593;
+    --light-blue: #e8eaf6;
+    --white: #ffffff;
+    --green: #4caf50;
+    --orange: #ff9800;
+    --gray: #9e9e9e;
+    --dark-gray: #424242;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(26, 35, 126, 0.7), rgba(26, 35, 126, 0.7)), 
+                url('tr.jpg') center/cover fixed;
+    color: var(--dark-gray);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header avec animation */
+header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Section Solde avec animation */
+.balance-section {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.balance-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.balance-label {
+    font-size: 16px;
+    color: var(--gray);
+    margin-bottom: 5px;
+}
+
+.balance-amount {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.balance-update {
+    font-size: 14px;
+    color: var(--green);
+    height: 20px;
+    transition: all 0.3s;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Bouton de génération de revenu AMÉLIORÉ */
+.income-button-section {
+    text-align: center;
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.income-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 50%, #4caf50 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 220px;
+    height: 220px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 
+        0 10px 30px rgba(76, 175, 80, 0.4),
+        0 0 0 8px rgba(76, 175, 80, 0.1),
+        0 0 0 16px rgba(76, 175, 80, 0.05),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.2),
+        inset 0 5px 15px rgba(255, 255, 255, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.4;
+    position: relative;
+    overflow: hidden;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animation de flottement */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Effet de brillance rotative */
+.income-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.4) 50%,
+        transparent 70%
+    );
+    transform: rotate(0deg);
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Effet de pulsation */
+.income-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid rgba(76, 175, 80, 0.6);
+    transform: translate(-50%, -50%) scale(1);
+    animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.income-btn:hover:not(:disabled) {
+    transform: scale(1.15);
+    box-shadow: 
+        0 15px 45px rgba(76, 175, 80, 0.6),
+        0 0 0 10px rgba(76, 175, 80, 0.15),
+        0 0 0 20px rgba(76, 175, 80, 0.08),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.3),
+        inset 0 5px 20px rgba(255, 255, 255, 0.4);
+    animation: float 3s ease-in-out infinite, wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1.15); }
+    25% { transform: rotate(-5deg) scale(1.15); }
+    75% { transform: rotate(5deg) scale(1.15); }
+}
+
+.income-btn:active:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 
+        0 5px 20px rgba(76, 175, 80, 0.5),
+        inset 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s ease;
+}
+
+.income-btn:disabled {
+    background: linear-gradient(135deg, #9e9e9e 0%, #bdbdbd 50%, #9e9e9e 100%);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 
+        0 4px 15px rgba(158, 158, 158, 0.3),
+        inset 0 -3px 10px rgba(0, 0, 0, 0.2);
+    animation: shake 0.5s ease-in-out, float-disabled 3s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) scale(1); }
+    25% { transform: translateX(-10px) scale(0.95); }
+    75% { transform: translateX(10px) scale(0.95); }
+}
+
+@keyframes float-disabled {
+    0%, 100% {
+        transform: translateY(0px) scale(0.95);
+    }
+    50% {
+        transform: translateY(-5px) scale(0.95);
+    }
+}
+
+.income-btn:disabled::after {
+    animation: none;
+    opacity: 0;
+}
+
+.btn-text {
+    font-size: 18px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.btn-amount {
+    font-size: 32px;
+    font-weight: 900;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+    animation: bounce-amount 2s ease-in-out infinite;
+}
+
+@keyframes bounce-amount {
+    0%, 100% { 
+        transform: scale(1);
+    }
+    50% { 
+        transform: scale(1.1);
+    }
+}
+
+.timer-info {
+    margin-top: 20px;
+    font-size: 16px;
+    color: var(--white);
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    min-height: 25px;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Section Retrait avec animations */
+.withdrawal-section {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: var(--primary-blue);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--primary-blue);
+    animation: expandWidth 1s ease-out;
+}
+
+@keyframes expandWidth {
+    from { width: 0; }
+    to { width: 50px; }
+}
+
+.bank-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.bank-item {
+    border: 2px solid var(--light-blue);
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bank-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(26, 35, 126, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.bank-item:hover::before {
+    left: 100%;
+}
+
+.bank-item:hover {
+    border-color: var(--primary-blue);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+}
+
+.bank-item.selected {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border-color: var(--primary-blue);
+    animation: selectPulse 0.6s ease-out;
+}
+
+@keyframes selectPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.withdrawal-info {
+    background-color: var(--light-blue);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Modal de retrait avec animations */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.modal-content {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    animation: zoomIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--dark-gray);
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--light-blue);
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 10px rgba(26, 35, 126, 0.2);
+    transform: translateY(-2px);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-submit, .btn-cancel {
+    flex: 1;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-submit {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+.btn-submit::before, .btn-cancel::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-submit:hover::before, .btn-cancel:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-submit:hover {
+    background-color: #45a049;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-cancel {
+    background-color: var(--gray);
+    color: var(--white);
+}
+
+.btn-cancel:hover {
+    background-color: #757575;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(158, 158, 158, 0.4);
+}
+
+.btn-cancel:active {
+    transform: translateY(0);
+}
+
+.withdrawal-status {
+    text-align: center;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: none;
+}
+
+.withdrawal-active {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    display: block;
+    animation: slideInRight 0.5s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Historique avec animations */
+.history-section {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0 40px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    animation: fadeInUp 1.2s ease-out 0.6s both;
+}
+
+.history-list {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.history-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: var(--light-blue);
+    border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 10px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--light-blue);
+    animation: slideInLeft 0.5s ease-out;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.history-item:hover {
+    transform: translateX(5px);
+    background-color: rgba(26, 35, 126, 0.05);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-date {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.history-amount {
+    font-weight: bold;
+    color: var(--green);
+}
+
+.history-amount.withdrawal {
+    color: var(--orange);
+}
+
+.history-balance {
+    font-size: 14px;
+    color: var(--dark-gray);
+}
+
+/* Navigation par période */
+.period-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    animation: fadeIn 1s ease-in 0.8s both;
+}
+
+.period-btn {
+    background: var(--white);
+    border: 2px solid var(--primary-blue);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: var(--primary-blue);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.period-btn:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.period-label {
+    font-weight: bold;
+    color: var(--white);
+    font-size: 18px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Responsive avec animations fluides */
+@media (max-width: 480px) {
+    .bank-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .balance-amount {
+        font-size: 32px;
+    }
+    
+    .income-btn {
+        width: 200px;
+        height: 200px;
+        font-size: 18px;
+    }
+    
+    .btn-amount {
+        font-size: 28px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .bank-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .income-btn {
+        width: 180px;
+        height: 180px;
+        font-size: 16px;
+    }
+    
+    .btn-amount {
+        font-size: 24px;
+    }
+}
